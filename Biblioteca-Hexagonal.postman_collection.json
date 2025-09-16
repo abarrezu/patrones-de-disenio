@@ -1,0 +1,357 @@
+{
+	"info": {
+		"_postman_id": "biblioteca-hexagonal-collection",
+		"name": "Biblioteca Hexagonal - API Collection",
+		"description": "Colección de pruebas para el sistema de biblioteca con arquitectura hexagonal y patrones de diseño",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Crear Libros",
+			"item": [
+				{
+					"name": "Crear Libro de Ficción",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"titulo\": \"Cien años de soledad\",\n    \"autor\": \"Gabriel García Márquez\",\n    \"isbn\": \"978-84-376-0494-7\",\n    \"tipo\": \"FICCION\",\n    \"formato\": \"FISICO\",\n    \"añoPublicacion\": 1967,\n    \"numeroPaginas\": 471\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/libros",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"libros"
+							]
+						}
+					}
+				},
+				{
+					"name": "Crear Libro de No Ficción",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"titulo\": \"Sapiens: De animales a dioses\",\n    \"autor\": \"Yuval Noah Harari\",\n    \"isbn\": \"978-84-9992-275-6\",\n    \"tipo\": \"NO_FICCION\",\n    \"formato\": \"DIGITAL\",\n    \"añoPublicacion\": 2011,\n    \"numeroPaginas\": 496\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/libros",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"libros"
+							]
+						}
+					}
+				},
+				{
+					"name": "Crear Libro Académico",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"titulo\": \"Clean Architecture\",\n    \"autor\": \"Robert C. Martin\",\n    \"isbn\": \"978-0-13-449416-6\",\n    \"tipo\": \"ACADEMICO\",\n    \"formato\": \"FISICO\",\n    \"añoPublicacion\": 2017,\n    \"numeroPaginas\": 432\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/libros",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"libros"
+							]
+						}
+					}
+				},
+				{
+					"name": "Crear Libro de Referencia",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"titulo\": \"Design Patterns: Elements of Reusable Object-Oriented Software\",\n    \"autor\": \"Gang of Four\",\n    \"isbn\": \"978-0-201-63361-0\",\n    \"tipo\": \"REFERENCIA\",\n    \"formato\": \"DIGITAL\",\n    \"añoPublicacion\": 1994,\n    \"numeroPaginas\": 395\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/libros",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"libros"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Consultar Libros",
+			"item": [
+				{
+					"name": "Listar Todos los Libros",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/libros",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"libros"
+							]
+						}
+					}
+				},
+				{
+					"name": "Buscar por Título - Cien años",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/libros/buscar?titulo=Cien años",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"libros",
+								"buscar"
+							],
+							"query": [
+								{
+									"key": "titulo",
+									"value": "Cien años"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Buscar por Título - Clean",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/libros/buscar?titulo=Clean",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"libros",
+								"buscar"
+							],
+							"query": [
+								{
+									"key": "titulo",
+									"value": "Clean"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Buscar por Autor - Gabriel García Márquez",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/libros/buscar?autor=Gabriel García Márquez",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"libros",
+								"buscar"
+							],
+							"query": [
+								{
+									"key": "autor",
+									"value": "Gabriel García Márquez"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Buscar por Autor - Robert",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/libros/buscar?autor=Robert",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"libros",
+								"buscar"
+							],
+							"query": [
+								{
+									"key": "autor",
+									"value": "Robert"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Gestión de Préstamos",
+			"item": [
+				{
+					"name": "Prestar Libro - Cien años de soledad",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"isbn\": \"978-84-376-0494-7\",\n    \"nombreUsuario\": \"Juan Pérez\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/libros/prestar",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"libros",
+								"prestar"
+							]
+						}
+					}
+				},
+				{
+					"name": "Prestar Libro - Clean Architecture",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"isbn\": \"978-0-13-449416-6\",\n    \"nombreUsuario\": \"María González\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/libros/prestar",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"libros",
+								"prestar"
+							]
+						}
+					}
+				},
+				{
+					"name": "Devolver Libro - Cien años de soledad",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"isbn\": \"978-84-376-0494-7\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/libros/devolver",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"libros",
+								"devolver"
+							]
+						}
+					}
+				},
+				{
+					"name": "Devolver Libro - Clean Architecture",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"isbn\": \"978-0-13-449416-6\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/libros/devolver",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"libros",
+								"devolver"
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
